@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": -14.5,
+      "left": -33.8,
+      "attrs": { "builder": "esp-idf" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": -92.8,
+      "left": -191.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr2",
+      "top": -92.8,
+      "left": 48.8,
+      "attrs": {}
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": 26.8, "left": 86.4, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "servo1:GND", "esp:GND.2", "black", [ "h-9.6", "v124.8", "h-124.8", "v-67.2" ] ],
+    [ "ldr1:GND", "esp:GND.2", "black", [ "h9.6", "v47.6", "h-38.4", "v153.6" ] ],
+    [ "ldr2:GND", "esp:GND.2", "black", [ "h38.4", "v278", "h-326.4", "v-76.8" ] ],
+    [ "ldr1:VCC", "esp:3V3", "red", [ "h57.6", "v57.6", "h240", "v163.2" ] ],
+    [ "ldr2:VCC", "esp:3V3", "red", [ "h67.2", "v220.8" ] ],
+    [ "ldr2:AO", "esp:D35", "green", [ "h-9.6", "v28.1", "h-268.8", "v67.2" ] ],
+    [ "ldr1:AO", "esp:D34", "green", [ "h-19.2", "v85.7" ] ],
+    [ "servo1:PWM", "esp:D18", "green", [ "h0" ] ],
+    [ "servo1:V+", "esp:VIN", "green", [ "h-9.6", "v105.7", "h-115.2", "v-48" ] ]
+  ],
+  "dependencies": {}
+}
